@@ -25,7 +25,7 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; color-scheme: light dark; }
 
 html, body { overflow-x: clip; }
 
@@ -439,4 +439,24 @@ h2 {
   .profile-card { grid-template-columns: 1fr; padding: 24px 20px; }
   .step { grid-template-columns: 44px 1fr; gap: 14px; }
   .step-num { width: 42px; height: 42px; font-size: 1.2rem; }
+}
+
+/* ---------- ダークモード（自動ダーク対策：ページ自身に読める暗色を用意） ---------- */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper:       #1e1a15;
+    --paper-deep:  #17130f;
+    --card:        #292319;
+    --ink:         #ece3d4;
+    --ink-soft:    #b6a892;
+    --line:        #453d31;
+    --daidai:      #db7a30;
+    --daidai-deep: #cf7833;
+    --daidai-pale: #4a3320;
+    --midori:      #7ba173;
+    --midori-pale: #2a3524;
+    --ao:          #6c9bba;
+    --ao-pale:     #23323d;
+  }
 }
