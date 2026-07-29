@@ -3,27 +3,95 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Au/xtLaSu2oNEM7mC33ANR78HIAamX+qaJwmTLnPTcY='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; frame-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>ささえぎ｜中小企業の現場サポート（岡部けいすけ）</title>
 <meta name="description" content="採用・セキュリティ・業務のIT化。中小企業の現場の「これ、誰に聞けば？」を一緒に整理する相談窓口です。相談は無料、オンラインで全国に対応します。">
 <link rel="canonical" href="https://sasaegi.jp/">
+<meta name="theme-color" content="#faf5ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1e1a15" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="ささえぎ">
+<meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="ささえぎ｜中小企業の現場サポート（岡部けいすけ）">
 <meta property="og:description" content="採用・セキュリティ・業務のIT化。現場の「これ、誰に聞けば？」を一緒に整理する相談窓口。相談は無料です。">
 <meta property="og:url" content="https://sasaegi.jp/">
 <meta property="og:image" content="https://sasaegi.jp/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="ささえぎ｜中小企業の現場サポート">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/style.css">
-<script>document.documentElement.classList.add("js")</script>
-<script src="assets/vendor/gsap.min.js" defer></script>
-<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<link rel="stylesheet" href="assets/fonts-rest.css" media="print" data-lazy-css>
+<script>var h=document.documentElement;h.classList.add("js");window.__sasaegiWatchdog=setTimeout(function(){h.classList.remove("js")},1600)</script>
 <script src="assets/anim.js" defer></script>
-<script src="assets/motion.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://sasaegi.jp/#business",
+      "name": "ささえぎ",
+      "alternateName": "ささえぎ｜中小企業の現場サポート",
+      "description": "採用・セキュリティ・業務のIT化。中小企業の現場の「これ、誰に聞けば？」を一緒に整理する相談窓口。",
+      "url": "https://sasaegi.jp/",
+      "email": "okabe@sasaegi.jp",
+      "image": "https://sasaegi.jp/assets/og.jpg",
+      "priceRange": "相談無料",
+      "areaServed": { "@type": "Country", "name": "日本" },
+      "availableLanguage": "ja",
+      "founder": { "@id": "https://sasaegi.jp/#person" },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "支援内容",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "採用・人手のこと", "description": "求人の文面や見せ方の見直し、応募につながる受け皿づくり、入社後の定着まわりの整理。" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "セキュリティと、もしもの備え", "description": "セキュリティチェックシートへの対応、対策の優先順位づけ、BCPの最初の一歩。" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "日々の仕事のIT化", "description": "手作業の棚卸しと、いまある道具でできる自動化。AIをどこに使えるかの見立て。" } }
+        ]
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://sasaegi.jp/#person",
+      "name": "岡部けいすけ",
+      "jobTitle": "中小企業の現場サポート",
+      "email": "okabe@sasaegi.jp",
+      "url": "https://sasaegi.jp/",
+      "sameAs": ["https://www.linkedin.com/in/%E5%9C%AD%E4%BD%91-%E5%B2%A1%E9%83%A8-4379193b9/"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://sasaegi.jp/#website",
+      "url": "https://sasaegi.jp/",
+      "name": "ささえぎ｜中小企業の現場サポート",
+      "inLanguage": "ja",
+      "publisher": { "@id": "https://sasaegi.jp/#business" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sasaegi.jp/#faq",
+      "mainEntity": [
+        { "@type": "Question", "name": "求人を出しているのに、応募がぜんぜん来ない", "acceptedAnswer": { "@type": "Answer", "text": "求人の文面や見せ方を見直し、応募が来ない原因を切り分けます。応募につながる受け皿づくりまで一緒に整理します。" } },
+        { "@type": "Question", "name": "せっかく採用しても、すぐに辞めてしまう", "acceptedAnswer": { "@type": "Answer", "text": "入社後の定着まわりを整理します。現場で何が起きているかを聞き取り、次の一歩を一緒に決めます。" } },
+        { "@type": "Question", "name": "取引先からセキュリティチェックシートが届いた。書き方が分からない", "acceptedAnswer": { "@type": "Answer", "text": "調査票の回答づくりをお手伝いします。いまの対策を棚卸しし、答えられる形に整えます。" } },
+        { "@type": "Question", "name": "ウイルス対策ソフトは入れているけれど、これで足りているのか不安", "acceptedAnswer": { "@type": "Answer", "text": "いまの対策を棚卸しし、優先順位をつけます。足りない部分と、後回しでよい部分を分けて示します。" } },
+        { "@type": "Question", "name": "毎月のExcel作業に半日かかっている。手が回らない", "acceptedAnswer": { "@type": "Answer", "text": "手作業を棚卸しし、いまある道具でできる自動化を探します。Excel作業の自動化から着手できます。" } },
+        { "@type": "Question", "name": "AIが話題だけれど、うちの仕事のどこで使えるのか見当がつかない", "acceptedAnswer": { "@type": "Answer", "text": "業務のどこにAIを使えるかを見立てます。使いどころを絞ってから、小さく試す進め方をご提案します。" } }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
+
+<a class="skip-link" href="#main">本文へ移動</a>
 
 <header class="site-header">
   <div class="wrap">
@@ -36,13 +104,14 @@
   <span class="scroll-crayon" aria-hidden="true"></span>
 </header>
 
-<main>
+<main id="main">
 
   <!-- ファーストビュー -->
   <section class="hero" data-rv-group>
     <div class="wrap">
-      <!-- 支え木: 若木を添え木が支える線画。屋号「ささえぎ（支え木）」の由来 -->
-      <svg class="sasaegi-art" viewBox="0 0 220 260" aria-hidden="true">
+      <!-- 支え木: 若木を添え木が支える線画。屋号「ささえぎ（支え木）」の由来。
+           広い画面ではスクロールに合わせて、幹が伸び→添え木が結ばれ→葉が茂り→根が張る -->
+      <svg class="sasaegi-art" viewBox="0 0 220 300" aria-hidden="true">
         <g class="skt-tree">
           <path class="skt-fill skt-f3" d="M92 72 C76 64 80 40 100 34 C110 20 138 20 148 34 C166 38 168 60 152 68 C140 78 104 80 92 72 Z"/>
           <path class="skt-fill skt-f1" d="M84 126 C66 130 54 118 62 106 C70 94 90 98 92 112 C93 120 90 124 84 126 Z"/>
@@ -55,6 +124,9 @@
           <path class="skt skt-trunk" pathLength="1" d="M108 243 C106 215 108 190 106 165 C104 142 107 120 112 96 C114 86 117 78 122 70"/>
         </g>
         <path class="skt skt-ground" pathLength="1" d="M30 243 C75 236 150 250 194 241"/>
+        <path class="skt skt-root" pathLength="1" d="M104 243 C96 256 84 264 68 270"/>
+        <path class="skt skt-root" pathLength="1" d="M111 243 C114 258 120 268 132 276"/>
+        <path class="skt skt-root" pathLength="1" d="M107 243 C105 260 103 272 101 288"/>
         <path class="skt skt-stake" pathLength="1" d="M86 243 L92 100"/>
         <path class="skt skt-tie skt-t1" pathLength="1" d="M88 118 C95 114 101 118 108 114"/>
         <path class="skt skt-tie skt-t2" pathLength="1" d="M88 128 C95 132 101 126 108 130"/>
@@ -103,7 +175,7 @@
         <div class="service" data-rv>
           <!-- GPT Image差し替え予定: 採用の挿絵 -->
           <div class="illust illust-1" aria-hidden="true">
-            <img src="assets/svc-saiyo.webp" alt="">
+            <img src="assets/svc-saiyo.webp" alt="" width="400" height="400" loading="lazy" decoding="async">
           </div>
           <div>
             <h3><span class="num">01</span>採用・人手のこと</h3>
@@ -115,7 +187,7 @@
         <div class="service" data-rv>
           <!-- GPT Image差し替え予定: セキュリティの挿絵 -->
           <div class="illust illust-2" aria-hidden="true">
-            <img src="assets/svc-security.webp" alt="">
+            <img src="assets/svc-security.webp" alt="" width="400" height="400" loading="lazy" decoding="async">
           </div>
           <div>
             <h3><span class="num">02</span>セキュリティと、もしもの備え</h3>
@@ -127,7 +199,7 @@
         <div class="service" data-rv>
           <!-- GPT Image差し替え予定: IT化の挿絵 -->
           <div class="illust illust-3" aria-hidden="true">
-            <img src="assets/svc-it.webp" alt="">
+            <img src="assets/svc-it.webp" alt="" width="400" height="400" loading="lazy" decoding="async">
           </div>
           <div>
             <h3><span class="num">03</span>日々の仕事のIT化</h3>
@@ -196,7 +268,7 @@
       <div class="profile-card" data-rv>
         <!-- GPT Image差し替え予定: プロフィール横の挿絵（人物以外・仕事道具など） -->
         <div class="illust illust-1 illust-profile" aria-hidden="true">
-          <img src="assets/profile.webp" alt="">
+          <img src="assets/profile.webp" alt="" width="400" height="400" loading="lazy" decoding="async">
         </div>
         <div>
           <p class="profile-role">ささえぎ｜中小企業の現場サポート（個人事業主）</p>
