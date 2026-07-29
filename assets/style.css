@@ -113,8 +113,10 @@
 html {
   scroll-behavior: smooth;
   color-scheme: light dark;
-  overflow-x: clip;
 }
+/* 端のはみ出しは html と body の両方で止める。hidden ではなく clip
+   （hidden にすると、子孫の position: sticky / fixed が壊れる） */
+html, body { overflow-x: clip; }
 
 body {
   font-family: var(--font-body);
@@ -170,16 +172,18 @@ a { color: var(--daidai-ink); }
 
 /* ---------- 手書き風の共通あしらい ---------- */
 
+/* 蛍光ペン。帯は文字の胴体の裏（em box の 27〜93%）に置く。
+   下端に寄せると「太い下線」に見えてしまう */
 .marker {
   background-image: linear-gradient(
-    100deg,
-    transparent 2%,
-    var(--daidai-pale) 10%,
-    var(--daidai-pale) 92%,
-    transparent 98%
+    96deg,
+    transparent 1%,
+    var(--daidai-pale) 5%,
+    var(--daidai-pale) 95%,
+    transparent 99%
   );
-  background-size: 100% 0.55em;
-  background-position: 0 88%;
+  background-size: 100% 0.70em;
+  background-position: 0 64%;
   background-repeat: no-repeat;
 }
 
@@ -347,8 +351,9 @@ a { color: var(--daidai-ink); }
     box-shadow var(--dur-micro) var(--ease-out),
     background-color var(--dur-micro) var(--ease-out);
 }
+/* ホバーで変えるのは「浮き上がり」と「影」の2つだけ。
+   色は押した瞬間（:active）にとっておくと、押した手応えが際立つ */
 .cta-btn:hover {
-  background-color: var(--daidai-press);
   transform: translateY(-1px);
   box-shadow: 3px 6px 0 rgba(64, 56, 48, 0.16);
 }
@@ -462,7 +467,7 @@ h3 {
   border-radius: var(--wobble);
   padding: var(--sp-6) var(--sp-6) var(--sp-5);
   display: grid;
-  grid-template-columns: 92px 1fr;
+  grid-template-columns: 106px 1fr;
   gap: var(--sp-5);
   align-items: start;
 }
@@ -497,7 +502,26 @@ h3 {
 .illust-1 { background-color: var(--daidai-pale); }
 .illust-2 { background-color: var(--ao-pale); }
 .illust-3 { background-color: var(--midori-pale); }
-.illust-profile { width: 120px; height: 120px; }
+.illust-profile { width: 120px; height: 120px; rotate: -1.5deg; }
+
+/* 手で並べたように、3枚の大きさ・角度・輪郭をそれぞれ変える。
+   きっちり揃えると、手描きの世界観なのに機械が並べた顔になる */
+.service:nth-child(1) .illust {
+  width: 92px; height: 92px;
+  rotate: -2.5deg;
+}
+.service:nth-child(2) .illust {
+  width: 106px; height: 106px;
+  translate: 0 -6px;      /* 目で見た据わりの微調整。余白ではないのでレイアウトは動かさない */
+  rotate: 1.8deg;
+  border-radius: 46% 54% 48% 52% / 52% 46% 54% 48%;
+}
+.service:nth-child(3) .illust {
+  width: 96px; height: 96px;
+  translate: 0 3px;
+  rotate: -1.1deg;
+  border-radius: 52% 48% 46% 54% / 46% 54% 52% 48%;
+}
 
 /* ---------- 進め方 ---------- */
 
@@ -561,8 +585,10 @@ h3 {
   padding: var(--sp-6);
 }
 .profile-name {
+  font-family: var(--font-hand);
   font-size: var(--text-lg);
-  font-weight: 700;
+  font-weight: 600;
+  letter-spacing: -0.015em;
   line-height: var(--lh-heading);
 }
 .profile-name .kana {
@@ -594,12 +620,23 @@ h3 {
 
 /* ---------- 問い合わせ ---------- */
 
+/* 見出しとボタンだけを中央に置き、ラベルと細かい文は軸を外す。
+   全部を同じ中央線に積むと、量産ページの顔になる。
+   日本語の複数行は中央揃えだと読みにくいので、文は左揃えのまま中央のブロックに収める */
 .contact { text-align: center; padding-bottom: var(--sp-9); }
 .contact h2 { margin-bottom: var(--sp-3); }
+.contact .sec-label { text-align: left; max-width: 34em; margin-inline: auto; }
 .contact .lede {
   color: var(--ink-soft);
-  max-width: 36em;
+  text-align: left;
+  max-width: 34em;
   margin: 0 auto var(--sp-6);
+}
+.contact .cta-sub,
+.contact .contact-mail {
+  text-align: left;
+  max-width: 34em;
+  margin-inline: auto;
 }
 .contact-mail {
   margin-top: var(--sp-5);
@@ -662,9 +699,14 @@ h3 {
   stroke-dasharray: 1;
   vector-effect: non-scaling-stroke;
 }
+/* 区切りの規則: セクションの境目には必ず線を引く。
+   線の色は、そこで切り替わる「読み手の問い」に対応させる。
+   柿＝困りごと／緑＝進め方と費用／青＝相談相手と申し込み */
 .divider-1 path { stroke: var(--daidai); opacity: 0.45; }
 .divider-2 path { stroke: var(--midori); opacity: 0.5; }
 .divider-3 path { stroke: var(--ao); opacity: 0.45; }
+.divider-4 path { stroke: var(--midori); opacity: 0.42; }
+.divider-5 path { stroke: var(--ao); opacity: 0.4; }
 
 /* =========================================================
    支え木（若木＋添え木）— 屋号の由来を目で見せる
@@ -733,11 +775,11 @@ h3 {
 
 /* ヒーローのマーカーは見出しが揃った直後に引かれる */
 .js .hero .marker {
-  background-size: 0 0.55em;
+  background-size: 0 0.70em;
   animation: marker-draw 480ms var(--ease-out) 460ms both;
 }
 @keyframes marker-draw {
-  to { background-size: 100% 0.55em; }
+  to { background-size: 100% 0.70em; }
 }
 
 /* ロゴの円 */
@@ -933,7 +975,7 @@ h3 {
 /* ---------- レスポンシブ ---------- */
 
 @media (max-width: 900px) {
-  .sasaegi-art { width: 175px; right: -12px; }
+  .sasaegi-art { width: 175px; right: 0; }
 }
 
 @media (max-width: 620px) {
@@ -947,7 +989,7 @@ h3 {
   .brand svg { width: 21px; height: 21px; }
   .header-cta { font-size: var(--text-xs); padding: var(--sp-2) var(--sp-3); }
   .service { grid-template-columns: 1fr; }
-  .service .illust { width: 76px; height: 76px; }
+  .service:nth-child(n) .illust { width: 76px; height: 76px; translate: none; }
   .profile-card { grid-template-columns: 1fr; padding: var(--sp-5) var(--sp-4); }
   .step { grid-template-columns: 44px 1fr; gap: var(--sp-4); }
   .step-num { width: 42px; height: 42px; font-size: var(--text-md); }
@@ -998,7 +1040,7 @@ h3 {
   .js .steps.in .step + .step::before,
   .js .steps .step + .step::before { transform: scaleX(1); }
   .js .wavy { clip-path: none; }
-  .js .hero .marker { background-size: 100% 0.55em; }
+  .js .hero .marker { background-size: 100% 0.70em; }
   .scroll-crayon { display: none; }
   /* 色とホバーの反応は残す（動きの抑制であって、無反応にはしない） */
   .cta-btn, .header-cta, .voice, .skip-link {
