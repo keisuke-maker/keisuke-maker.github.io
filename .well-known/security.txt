@@ -1,0 +1,4 @@
+Contact: mailto:okabe@sasaegi.jp
+Expires: 2027-07-31T00:00:00.000Z
+Preferred-Languages: ja
+Canonical: https://sasaegi.jp/.well-known/security.txt
