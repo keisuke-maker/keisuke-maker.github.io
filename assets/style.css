@@ -505,6 +505,24 @@ h2 {
 }
 .site-header.is-hidden { transform: translateY(-105%); }
 
+/* ロゴの円が起動時に描かれる */
+.brand .logo-path { stroke-dasharray: 1; }
+.js .brand .logo-path { stroke-dashoffset: 1; animation: logo-draw 0.9s ease-out 0.15s forwards; }
+@keyframes logo-draw { to { stroke-dashoffset: 0; } }
+
+/* 読み進みに合わせて伸びる色鉛筆の線（GSAP時のみ動く） */
+.scroll-crayon {
+  position: absolute;
+  left: 0; right: 0; bottom: -2px;
+  height: 3px;
+  background-color: var(--daidai);
+  opacity: 0.65;
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
 #contact { scroll-margin-top: 24px; }
 
 /* ---------- CTAの押し心地 ---------- */
@@ -545,11 +563,23 @@ h2 {
 
 /* ---------- ヒーローの立ち上がり ---------- */
 
-.js .hero h1 { transition: opacity 0.8s var(--ease-soft) 0.05s, transform 0.8s var(--ease-soft) 0.05s; }
+/* 見出し: 1文字ずつ筆で置くように（anim.jsがsplitに成功した場合） */
+.hero h1 .ch { display: inline-block; min-width: 0.28em; }
+.js .hero:not(.in) h1.split .ch { opacity: 0; }
+.js .hero.in h1.split .ch {
+  animation: ch-rise 0.5s var(--ease-pop) calc(0.08s + var(--ci, 0) * 0.05s) both;
+}
+@keyframes ch-rise {
+  from { opacity: 0; transform: translateY(0.55em) rotate(4deg) scale(0.9); }
+  to   { opacity: 1; transform: none; }
+}
+/* split前・split不能時のフォールバック */
+.js .hero h1:not(.split) { transition: opacity 0.8s var(--ease-soft) 0.05s, transform 0.8s var(--ease-soft) 0.05s; }
+.js .hero:not(.in) h1:not(.split) { opacity: 0; transform: translateY(20px); }
+
 .js .hero .lede { transition: opacity 0.7s var(--ease-soft) 0.3s, transform 0.7s var(--ease-soft) 0.3s; }
 .js .hero .hero-note { transition: opacity 0.6s var(--ease-soft) 0.48s, transform 0.6s var(--ease-soft) 0.48s; }
 .js .hero .cta-sub { transition: opacity 0.6s var(--ease-soft) 1.15s; }
-.js .hero:not(.in) h1,
 .js .hero:not(.in) .lede,
 .js .hero:not(.in) .hero-note { opacity: 0; transform: translateY(20px); }
 .js .hero:not(.in) .cta-sub { opacity: 0; }
@@ -706,8 +736,9 @@ h2 {
 .divider-1 path { stroke: var(--daidai); opacity: 0.35; }
 .divider-2 path { stroke: var(--midori); opacity: 0.4; }
 .divider-3 path { stroke: var(--ao); opacity: 0.35; }
-.js .divider path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.2s ease 0.1s; }
-.js .divider.in path { stroke-dashoffset: 0; }
+.divider path { stroke-dasharray: 1; }
+.js:not(.gsap) .divider path { stroke-dashoffset: 1; transition: stroke-dashoffset 1.2s ease 0.1s; }
+.js:not(.gsap) .divider.in path { stroke-dashoffset: 0; }
 
 /* ---------- レスポンシブ（支え木） ---------- */
 
@@ -724,10 +755,13 @@ h2 {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.001s !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001s !important;
     transition-delay: 0s !important;
   }
+  .scroll-crayon { display: none; }
+  .js .hero:not(.in) h1.split .ch { opacity: 1; }
   .js [data-rv]:not(.in),
   .js .hero:not(.in) h1,
   .js .hero:not(.in) .lede,

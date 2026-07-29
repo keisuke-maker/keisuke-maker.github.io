@@ -18,18 +18,22 @@
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/style.css">
 <script>document.documentElement.classList.add("js")</script>
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/anim.js" defer></script>
+<script src="assets/motion.js" defer></script>
 </head>
 <body>
 
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="./">
-      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2.5c5.2-.6 10 4 10 9.8 0 6-4.6 10.6-10.2 10.4C7.3 22.5 3 18.2 3.2 12.6 3.4 7.4 7.6 3.1 13 2.5" fill="none" stroke="#d96f32" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path class="logo-path" pathLength="1" d="M13 2.5c5.2-.6 10 4 10 9.8 0 6-4.6 10.6-10.2 10.4C7.3 22.5 3 18.2 3.2 12.6 3.4 7.4 7.6 3.1 13 2.5" fill="none" stroke="#d96f32" stroke-width="2.4" stroke-linecap="round"/></svg>
       ささえぎ｜中小企業の現場サポート
     </a>
     <a class="header-cta" href="#contact">相談する（無料）</a>
   </div>
+  <span class="scroll-crayon" aria-hidden="true"></span>
 </header>
 
 <main>

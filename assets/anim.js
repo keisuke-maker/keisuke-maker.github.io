@@ -7,6 +7,34 @@
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   var targets = document.querySelectorAll("[data-rv], [data-rv-group], .divider");
 
+  /* --- 見出しを1文字ずつに分解（筆で置くように立ち上げる） --- */
+  var h1 = document.querySelector(".hero h1");
+  if (h1 && !reduce.matches) {
+    var ci = 0;
+    var walk = function (node) {
+      var children = Array.prototype.slice.call(node.childNodes);
+      for (var i = 0; i < children.length; i++) {
+        var n = children[i];
+        if (n.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          var text = n.textContent;
+          for (var j = 0; j < text.length; j++) {
+            var s = document.createElement("span");
+            s.className = "ch";
+            s.textContent = text[j];
+            s.style.setProperty("--ci", ci++);
+            frag.appendChild(s);
+          }
+          node.replaceChild(frag, n);
+        } else if (n.nodeType === 1 && n.nodeName !== "BR") {
+          walk(n);
+        }
+      }
+    };
+    walk(h1);
+    h1.classList.add("split");
+  }
+
   function showAll() {
     for (var i = 0; i < targets.length; i++) targets[i].classList.add("in");
   }
