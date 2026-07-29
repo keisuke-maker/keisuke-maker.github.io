@@ -19,6 +19,9 @@
   --ao-pale: #d9e4ec;
   --wobble: 255px 18px 225px 18px / 18px 225px 18px 255px;
   --wobble-2: 18px 225px 18px 255px / 255px 18px 225px 18px;
+  --ki: #8c6d52;            /* 色鉛筆の茶: 幹・枝 */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-pop: cubic-bezier(0.34, 1.5, 0.64, 1);
   --font-body: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
   --font-hand: "Klee One", "Zen Kaku Gothic New", cursive;
 }
@@ -125,16 +128,8 @@ button:focus-visible {
 
 .hero {
   padding: 64px 0 72px;
-  animation: rise 0.7s ease-out both;
 }
-@keyframes rise {
-  from { opacity: 0; transform: translateY(14px); }
-  to   { opacity: 1; transform: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero { animation: none; }
-  html { scroll-behavior: auto; }
-}
+.hero .wrap { position: relative; }
 
 .hero h1 {
   font-family: var(--font-hand);
@@ -209,7 +204,18 @@ section { padding: 58px 0; }
   letter-spacing: 0.08em;
   margin-bottom: 10px;
 }
-.sec-label::before { content: "── "; color: var(--line); }
+.sec-label::before {
+  content: "";
+  display: inline-block;
+  width: 30px;
+  height: 10px;
+  margin-right: 9px;
+  vertical-align: baseline;
+  background-color: var(--daidai);
+  opacity: 0.5;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 18'%3E%3Cpath d='M3 11 C15 6 27 14 35 10 C45 5 52 10 57 8' fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 18'%3E%3Cpath d='M3 11 C15 6 27 14 35 10 C45 5 52 10 57 8' fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
 
 h2 {
   font-family: var(--font-hand);
@@ -236,8 +242,13 @@ h2 {
   padding: 18px 20px;
   position: relative;
 }
-.voice:nth-child(2n)  { transform: rotate(0.5deg);  border-radius: var(--wobble-2); }
-.voice:nth-child(3n)  { transform: rotate(-0.6deg); }
+.voice { transform: rotate(var(--tilt, 0deg)); transition: transform 0.35s var(--ease-soft), box-shadow 0.35s var(--ease-soft); }
+.voice:nth-child(2n)  { --tilt: 0.5deg;  border-radius: var(--wobble-2); }
+.voice:nth-child(3n)  { --tilt: -0.6deg; }
+.voice:hover {
+  transform: rotate(0deg) translateY(-3px);
+  box-shadow: 2px 5px 0 rgba(64, 56, 48, 0.08);
+}
 .voice::before {
   content: "„";
   position: absolute;
@@ -318,7 +329,12 @@ h2 {
   padding: 20px 0;
   position: relative;
 }
-.step + .step { border-top: 1.5px dashed var(--line); }
+.step + .step::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  border-top: 1.5px dashed var(--line);
+}
 .step-num {
   font-family: var(--font-hand);
   font-weight: 600;
@@ -458,5 +474,281 @@ h2 {
     --midori-pale: #2a3524;
     --ao:          #6c9bba;
     --ao-pale:     #23323d;
+    --ki:          #a1866b;
   }
+}
+
+/* =========================================================
+   動き（html.js 配下だけで有効。JS無効なら全文そのまま表示）
+   ========================================================= */
+
+/* ---------- ヘッダー追従: 下で隠れ、上で出る ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  transition: transform 0.4s var(--ease-soft), background-color 0.3s ease, box-shadow 0.3s ease, padding 0.3s ease;
+}
+.site-header.is-scrolled {
+  background-color: var(--paper);
+  box-shadow: 0 1.5px 0 var(--line);
+  padding: 10px 0;
+}
+@supports (background-color: color-mix(in srgb, red 50%, transparent)) {
+  .site-header.is-scrolled {
+    background-color: color-mix(in srgb, var(--paper) 86%, transparent);
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
+  }
+}
+.site-header.is-hidden { transform: translateY(-105%); }
+
+#contact { scroll-margin-top: 24px; }
+
+/* ---------- CTAの押し心地 ---------- */
+
+.cta-btn:active {
+  transform: translate(2px, 3px);
+  box-shadow: 0 1px 0 rgba(64, 56, 48, 0.18);
+  transition-duration: 0.06s;
+}
+.header-cta:active { background-color: var(--daidai-deep); color: #fff; }
+
+/* ---------- 出現の共通部品 ---------- */
+
+/* 単体要素: data-rv。画面に入ると .in が付く（初回1回だけ） */
+.js [data-rv] {
+  transition:
+    opacity var(--rv-dur, 0.65s) var(--ease-soft) var(--rv-d, 0s),
+    transform var(--rv-dur, 0.65s) var(--ease-soft) var(--rv-d, 0s);
+}
+.js [data-rv]:not(.in) {
+  opacity: 0;
+  transform: var(--rv-t, translateY(18px));
+}
+.js .sec-label + h2[data-rv] { --rv-d: 0.12s; }
+
+@keyframes rv-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes rv-pop {
+  from { opacity: 0; transform: translateY(8px) rotate(-2.5deg) scale(0.92); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes rv-settle {
+  from { opacity: 0; transform: translateY(16px) rotate(calc(var(--tilt, 0deg) + 3deg)) scale(0.97); }
+  to   { opacity: 1; transform: rotate(var(--tilt, 0deg)); }
+}
+
+/* ---------- ヒーローの立ち上がり ---------- */
+
+.js .hero h1 { transition: opacity 0.8s var(--ease-soft) 0.05s, transform 0.8s var(--ease-soft) 0.05s; }
+.js .hero .lede { transition: opacity 0.7s var(--ease-soft) 0.3s, transform 0.7s var(--ease-soft) 0.3s; }
+.js .hero .hero-note { transition: opacity 0.6s var(--ease-soft) 0.48s, transform 0.6s var(--ease-soft) 0.48s; }
+.js .hero .cta-sub { transition: opacity 0.6s var(--ease-soft) 1.15s; }
+.js .hero:not(.in) h1,
+.js .hero:not(.in) .lede,
+.js .hero:not(.in) .hero-note { opacity: 0; transform: translateY(20px); }
+.js .hero:not(.in) .cta-sub { opacity: 0; }
+.js .hero:not(.in) .badge,
+.js .hero:not(.in) .cta-btn { opacity: 0; }
+.js .hero.in .badge { animation: rv-pop 0.5s var(--ease-pop) both; }
+.js .hero.in .badge:nth-child(1) { animation-delay: 0.62s; }
+.js .hero.in .badge:nth-child(2) { animation-delay: 0.74s; }
+.js .hero.in .badge:nth-child(3) { animation-delay: 0.88s; }
+.js .hero.in .cta-btn { animation: rv-rise 0.55s var(--ease-soft) 0.95s both; }
+
+/* ヒーローのマーカーは見出しの後に左から引かれる */
+.js .hero .marker {
+  background-size: 0% 0.55em;
+  transition: background-size 0.75s var(--ease-soft) 0.85s;
+}
+.js .hero.in .marker { background-size: 100% 0.55em; }
+
+/* ---------- 支え木の線画（若木＋添え木） ---------- */
+
+.sasaegi-art {
+  position: absolute;
+  right: -2px;
+  bottom: 14px;
+  width: 252px;
+  height: auto;
+  z-index: -1;
+  pointer-events: none;
+}
+.sasaegi-art .skt {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+}
+.sasaegi-art .skt-ground { stroke: var(--line); stroke-width: 2.5; }
+.sasaegi-art .skt-trunk,
+.sasaegi-art .skt-branch { stroke: var(--ki); stroke-width: 3; }
+.sasaegi-art .skt-branch { stroke-width: 2.4; }
+.sasaegi-art .skt-scribble { stroke: var(--midori); stroke-width: 2; }
+.sasaegi-art .skt-stake { stroke: var(--daidai-deep); stroke-width: 3.4; }
+.sasaegi-art .skt-tie { stroke: var(--daidai); stroke-width: 2.4; }
+.sasaegi-art .skt-fill { fill: var(--midori-pale); stroke: none; opacity: 0.85; }
+
+/* 描かれていく: 若木 → 葉 → 添え木 → 結び */
+.js .sasaegi-art .skt { stroke-dashoffset: 1; transition: stroke-dashoffset 0.9s ease-out var(--d, 0s); }
+.js .hero.in .sasaegi-art .skt { stroke-dashoffset: 0; }
+.js .sasaegi-art .skt-ground { --d: 0.2s; transition-duration: 0.7s; }
+.js .sasaegi-art .skt-trunk { --d: 0.5s; transition-duration: 1.1s; }
+.js .sasaegi-art .skt-b1 { --d: 1.2s; }
+.js .sasaegi-art .skt-b2 { --d: 1.35s; }
+.js .sasaegi-art .skt-s1 { --d: 1.7s; transition-duration: 0.6s; }
+.js .sasaegi-art .skt-s2 { --d: 1.85s; transition-duration: 0.6s; }
+.js .sasaegi-art .skt-s3 { --d: 2.0s; transition-duration: 0.6s; }
+.js .sasaegi-art .skt-stake { --d: 2.3s; transition-duration: 0.8s; }
+.js .sasaegi-art .skt-t1 { --d: 2.9s; transition-duration: 0.5s; }
+.js .sasaegi-art .skt-t2 { --d: 3.05s; transition-duration: 0.5s; }
+.js .sasaegi-art .skt-fill { transition: opacity 0.9s ease var(--d, 1.6s); }
+.js .hero:not(.in) .sasaegi-art .skt-fill { opacity: 0; }
+.js .sasaegi-art .skt-f1 { --d: 1.5s; }
+.js .sasaegi-art .skt-f2 { --d: 1.65s; }
+.js .sasaegi-art .skt-f3 { --d: 1.8s; }
+
+/* 描き終わったら、若木だけ風にゆっくり揺れる（添え木は動かない） */
+.skt-tree {
+  transform-box: view-box;
+  transform-origin: 49% 93%;
+}
+.js .hero.in .skt-tree { animation: skt-sway 17s ease-in-out 3.8s infinite; }
+@keyframes skt-sway {
+  0%, 100% { transform: rotate(0deg); }
+  30%      { transform: rotate(0.9deg); }
+  65%      { transform: rotate(-0.7deg); }
+}
+
+/* ---------- 困りごと: メモが机に置かれていく ---------- */
+
+.js .voice-grid:not(.in) .voice { opacity: 0; }
+.js .voice-grid.in .voice { animation: rv-settle 0.6s var(--ease-pop) var(--rv-d, 0s) both; }
+.js .voice-grid.in .voice:nth-child(2) { --rv-d: 0.08s; }
+.js .voice-grid.in .voice:nth-child(3) { --rv-d: 0.17s; }
+.js .voice-grid.in .voice:nth-child(4) { --rv-d: 0.24s; }
+.js .voice-grid.in .voice:nth-child(5) { --rv-d: 0.33s; }
+.js .voice-grid.in .voice:nth-child(6) { --rv-d: 0.4s; }
+.js .voice.anim-done { animation: none; }
+
+/* ---------- 支援内容: 左右交互に、挿絵は遅れて settle ---------- */
+
+.js .service:nth-child(odd) { --rv-t: translateX(-16px); --rv-dur: 0.7s; }
+.js .service:nth-child(even) { --rv-t: translateX(16px); --rv-dur: 0.78s; }
+.js .service .illust { transition: opacity 0.55s var(--ease-pop) 0.28s, transform 0.55s var(--ease-pop) 0.28s; }
+.js .service:not(.in) .illust { opacity: 0; transform: scale(0.86) rotate(-5deg); }
+
+/* ---------- 進め方: 番号がぽんと現れ、破線が伸びる ---------- */
+
+.js .steps .step {
+  transition: opacity 0.6s var(--ease-soft) var(--rv-d, 0s), transform 0.6s var(--ease-soft) var(--rv-d, 0s);
+}
+.js .steps:not(.in) .step { opacity: 0; transform: translateY(14px); }
+.js .steps .step:nth-child(2) { --rv-d: 0.18s; }
+.js .steps .step:nth-child(3) { --rv-d: 0.36s; }
+.js .steps .step-num { transition: opacity 0.5s var(--ease-pop) var(--num-d, 0.1s), transform 0.5s var(--ease-pop) var(--num-d, 0.1s); }
+.js .steps:not(.in) .step-num { opacity: 0; transform: scale(0.55) rotate(-10deg); }
+.js .steps .step:nth-child(2) .step-num { --num-d: 0.3s; }
+.js .steps .step:nth-child(3) .step-num { --num-d: 0.5s; }
+.js .steps .step + .step::before {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.8s var(--ease-soft) var(--rv-d, 0.15s);
+}
+.js .steps.in .step + .step::before { transform: scaleX(1); }
+
+/* ---------- 費用: 「無料」の波線が引かれる ---------- */
+
+.js .wavy {
+  display: inline-block;
+  clip-path: inset(-25% 103% -35% -3%);
+  transition: clip-path 0.7s var(--ease-soft) 0.35s;
+}
+.js .in .wavy,
+.js .wavy.in { clip-path: inset(-25% -3% -35% -3%); }
+
+/* ---------- 問い合わせ ---------- */
+
+.js .contact h2 { transition: opacity 0.7s var(--ease-soft), transform 0.7s var(--ease-soft); }
+.js .contact .lede { transition: opacity 0.7s var(--ease-soft) 0.15s, transform 0.7s var(--ease-soft) 0.15s; }
+.js .contact .cta-sub { transition: opacity 0.6s var(--ease-soft) 0.75s; }
+.js .contact .contact-mail { transition: opacity 0.6s var(--ease-soft) 0.9s; }
+.js .contact:not(.in) h2,
+.js .contact:not(.in) .lede { opacity: 0; transform: translateY(16px); }
+.js .contact:not(.in) .cta-sub,
+.js .contact:not(.in) .contact-mail { opacity: 0; }
+.js .contact:not(.in) .cta-btn { opacity: 0; }
+.js .contact.in .cta-btn { animation: rv-rise 0.55s var(--ease-soft) 0.45s both; }
+.js .cta-btn.anim-done { animation: none; }
+
+/* ---------- 手描きの区切り線 ---------- */
+
+.divider {
+  height: 26px;
+  overflow: hidden;
+}
+.divider svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.divider path {
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.divider-1 path { stroke: var(--daidai); opacity: 0.35; }
+.divider-2 path { stroke: var(--midori); opacity: 0.4; }
+.divider-3 path { stroke: var(--ao); opacity: 0.35; }
+.js .divider path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.2s ease 0.1s; }
+.js .divider.in path { stroke-dashoffset: 0; }
+
+/* ---------- レスポンシブ（支え木） ---------- */
+
+@media (max-width: 900px) {
+  .sasaegi-art { width: 175px; right: -12px; opacity: 0.9; }
+}
+@media (max-width: 620px) {
+  .sasaegi-art { width: 140px; right: -18px; bottom: 96px; opacity: 0.32; }
+}
+
+/* ---------- reduced-motion: 全ての動きを止める ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001s !important;
+    transition-delay: 0s !important;
+  }
+  .js [data-rv]:not(.in),
+  .js .hero:not(.in) h1,
+  .js .hero:not(.in) .lede,
+  .js .hero:not(.in) .hero-note,
+  .js .hero:not(.in) .cta-sub,
+  .js .hero:not(.in) .badge,
+  .js .hero:not(.in) .cta-btn,
+  .js .voice-grid:not(.in) .voice,
+  .js .service:not(.in) .illust,
+  .js .steps:not(.in) .step,
+  .js .steps:not(.in) .step-num,
+  .js .contact:not(.in) h2,
+  .js .contact:not(.in) .lede,
+  .js .contact:not(.in) .cta-sub,
+  .js .contact:not(.in) .contact-mail,
+  .js .contact:not(.in) .cta-btn,
+  .js .hero:not(.in) .sasaegi-art .skt-fill {
+    opacity: 1;
+    transform: none;
+  }
+  .js .sasaegi-art .skt { stroke-dashoffset: 0; }
+  .js .divider path { stroke-dashoffset: 0; }
+  .js .hero .marker { background-size: 100% 0.55em; }
+  .js .wavy { clip-path: none; }
 }

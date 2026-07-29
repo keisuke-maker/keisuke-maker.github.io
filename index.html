@@ -15,6 +15,8 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="assets/anim.js" defer></script>
 </head>
 <body>
 
@@ -31,8 +33,26 @@
 <main>
 
   <!-- ファーストビュー -->
-  <section class="hero">
+  <section class="hero" data-rv-group>
     <div class="wrap">
+      <!-- 支え木: 若木を添え木が支える線画。屋号「ささえぎ（支え木）」の由来 -->
+      <svg class="sasaegi-art" viewBox="0 0 220 260" aria-hidden="true">
+        <g class="skt-tree">
+          <path class="skt-fill skt-f3" d="M92 72 C76 64 80 40 100 34 C110 20 138 20 148 34 C166 38 168 60 152 68 C140 78 104 80 92 72 Z"/>
+          <path class="skt-fill skt-f1" d="M84 126 C66 130 54 118 62 106 C70 94 90 98 92 112 C93 120 90 124 84 126 Z"/>
+          <path class="skt-fill skt-f2" d="M138 104 C126 98 128 82 142 78 C158 74 168 86 162 96 C157 104 146 108 138 104 Z"/>
+          <path class="skt skt-scribble skt-s1" pathLength="1" d="M66 116 C72 108 82 106 88 112"/>
+          <path class="skt skt-scribble skt-s2" pathLength="1" d="M136 92 C142 84 152 82 158 88"/>
+          <path class="skt skt-scribble skt-s3" pathLength="1" d="M96 56 C104 46 116 44 124 50 C132 44 142 46 146 54"/>
+          <path class="skt skt-branch skt-b1" pathLength="1" d="M107 138 C97 128 88 122 78 118"/>
+          <path class="skt skt-branch skt-b2" pathLength="1" d="M109 112 C121 103 131 98 142 95"/>
+          <path class="skt skt-trunk" pathLength="1" d="M108 243 C106 215 108 190 106 165 C104 142 107 120 112 96 C114 86 117 78 122 70"/>
+        </g>
+        <path class="skt skt-ground" pathLength="1" d="M30 243 C75 236 150 250 194 241"/>
+        <path class="skt skt-stake" pathLength="1" d="M86 243 L92 100"/>
+        <path class="skt skt-tie skt-t1" pathLength="1" d="M88 118 C95 114 101 118 108 114"/>
+        <path class="skt skt-tie skt-t2" pathLength="1" d="M88 128 C95 132 101 126 108 130"/>
+      </svg>
       <h1>その困りごと、<br><span class="marker">誰に相談</span>していますか。</h1>
       <p class="lede">求人を出しても応募が来ない。取引先からセキュリティの調査票が届いた。毎月の手作業が減らない。中小企業の現場では、「これ、誰に聞けばいいんだろう」という困りごとが次々に出てきます。<strong>ここは、その最初の相談相手になる場所です。</strong></p>
       <p class="hero-note">相談は無料です。話をうかがって、次の一歩を一緒に決めます。</p>
@@ -49,9 +69,9 @@
   <!-- 困りごと -->
   <section class="voices-sec">
     <div class="wrap">
-      <p class="sec-label">こんなとき</p>
-      <h2>現場でよくある「誰に聞けば？」</h2>
-      <div class="voice-grid">
+      <p class="sec-label" data-rv>こんなとき</p>
+      <h2 data-rv>現場でよくある「誰に聞けば？」</h2>
+      <div class="voice-grid" data-rv-group>
         <p class="voice">求人を出しているのに、応募がぜんぜん来ない</p>
         <p class="voice">せっかく採用しても、すぐに辞めてしまう</p>
         <p class="voice">取引先からセキュリティチェックシートが届いた。書き方が分からない</p>
@@ -59,18 +79,22 @@
         <p class="voice">毎月のExcel作業に半日かかっている。手が回らない</p>
         <p class="voice">AIが話題だけれど、うちの仕事のどこで使えるのか見当がつかない</p>
       </div>
-      <p class="voice-close">どれも「専門業者に頼むほどではない気がする。でも社内に詳しい人がいない」となりがちな困りごとです。そのまま置いておくと、現場の負担として積み上がっていきます。</p>
+      <p class="voice-close" data-rv>どれも「専門業者に頼むほどではない気がする。でも社内に詳しい人がいない」となりがちな困りごとです。そのまま置いておくと、現場の負担として積み上がっていきます。</p>
     </div>
   </section>
+
+  <div class="divider divider-1" aria-hidden="true">
+    <svg viewBox="0 0 600 24" preserveAspectRatio="none"><path pathLength="1" d="M0 14 C60 6 110 20 170 13 C240 5 300 18 360 12 C420 6 480 17 540 11 C575 8 590 12 600 10"/></svg>
+  </div>
 
   <!-- 支援内容 -->
   <section class="services">
     <div class="wrap">
-      <p class="sec-label">できること</p>
-      <h2>3つの領域で、整理から実務まで</h2>
+      <p class="sec-label" data-rv>できること</p>
+      <h2 data-rv>3つの領域で、整理から実務まで</h2>
       <div class="service-list">
 
-        <div class="service">
+        <div class="service" data-rv>
           <!-- GPT Image差し替え予定: 採用の挿絵 -->
           <div class="illust illust-1" aria-hidden="true">
             <img src="assets/svc-saiyo.webp" alt="">
@@ -82,7 +106,7 @@
           </div>
         </div>
 
-        <div class="service">
+        <div class="service" data-rv>
           <!-- GPT Image差し替え予定: セキュリティの挿絵 -->
           <div class="illust illust-2" aria-hidden="true">
             <img src="assets/svc-security.webp" alt="">
@@ -94,7 +118,7 @@
           </div>
         </div>
 
-        <div class="service">
+        <div class="service" data-rv>
           <!-- GPT Image差し替え予定: IT化の挿絵 -->
           <div class="illust illust-3" aria-hidden="true">
             <img src="assets/svc-it.webp" alt="">
@@ -107,16 +131,16 @@
         </div>
 
       </div>
-      <p class="voice-close">専門の業者に頼む段階になったら、選び方と頼み方まで一緒に考えます。</p>
+      <p class="voice-close" data-rv>専門の業者に頼む段階になったら、選び方と頼み方まで一緒に考えます。</p>
     </div>
   </section>
 
   <!-- 進め方 -->
   <section class="flow">
     <div class="wrap">
-      <p class="sec-label">進め方</p>
-      <h2>相談から、次の一歩まで</h2>
-      <div class="steps">
+      <p class="sec-label" data-rv>進め方</p>
+      <h2 data-rv>相談から、次の一歩まで</h2>
+      <div class="steps" data-rv-group>
         <div class="step">
           <div class="step-num" aria-hidden="true">1</div>
           <div>
@@ -142,12 +166,16 @@
     </div>
   </section>
 
+  <div class="divider divider-2" aria-hidden="true">
+    <svg viewBox="0 0 600 24" preserveAspectRatio="none"><path pathLength="1" d="M0 10 C70 18 130 4 200 12 C260 18 330 6 400 13 C470 19 540 7 600 12"/></svg>
+  </div>
+
   <!-- 費用 -->
   <section class="fee">
     <div class="wrap">
-      <p class="sec-label">費用のこと</p>
-      <h2>相談は<span class="wavy">無料</span>です</h2>
-      <div class="fee-box">
+      <p class="sec-label" data-rv>費用のこと</p>
+      <h2 data-rv>相談は<span class="wavy">無料</span>です</h2>
+      <div class="fee-box" data-rv>
         <p>相談と、メールでのやり取りに費用はかかりません。</p>
         <p>その先の支援（実務のお手伝い）が必要になった場合は、内容と範囲をうかがったうえで、<strong>費用と進め方を先にご提案します</strong>。納得いただいてから始めます。</p>
       </div>
@@ -157,9 +185,9 @@
   <!-- プロフィール -->
   <section class="profile">
     <div class="wrap">
-      <p class="sec-label">相談相手</p>
-      <h2>こんな人がお受けします</h2>
-      <div class="profile-card">
+      <p class="sec-label" data-rv>相談相手</p>
+      <h2 data-rv>こんな人がお受けします</h2>
+      <div class="profile-card" data-rv>
         <!-- GPT Image差し替え予定: プロフィール横の挿絵（人物以外・仕事道具など） -->
         <div class="illust illust-1" aria-hidden="true" style="width:120px;height:120px;">
           <img src="assets/profile.webp" alt="">
@@ -178,10 +206,14 @@
     </div>
   </section>
 
+  <div class="divider divider-3" aria-hidden="true">
+    <svg viewBox="0 0 600 24" preserveAspectRatio="none"><path pathLength="1" d="M0 12 C50 8 90 16 150 10 C230 2 280 20 350 12 C420 5 480 16 540 10 C570 7 590 11 600 9"/></svg>
+  </div>
+
   <!-- 問い合わせ -->
-  <section class="contact" id="contact">
+  <section class="contact" id="contact" data-rv-group>
     <div class="wrap">
-      <p class="sec-label">ご相談</p>
+      <p class="sec-label" data-rv>ご相談</p>
       <h2>まずは、いまの状況を聞かせてください</h2>
       <p class="lede">「これは相談していい内容だろうか」と迷うようなことほど、歓迎です。整理するところから一緒にやります。</p>
       <a class="cta-btn" href="https://lin.ee/ScH3lKK" target="_blank" rel="noopener">LINEで相談する（無料）</a>
