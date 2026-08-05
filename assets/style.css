@@ -611,6 +611,8 @@ h3 {
 /* 指で押せる大きさ（44px）を、文章中のリンクでも確保する */
 .profile-links a,
 .contact-mail a,
+.jobs-contact a,
+.job-card h3 a,
 .site-footer a {
   display: inline-flex;
   align-items: center;
@@ -1009,6 +1011,88 @@ h3 {
     --column: 940px;
     --text-base: 1.0625rem;
   }
+}
+
+/* ---------- 求人ページ（jobs.html） ----------
+   求人カードは毎日 jobs:start / jobs:end の間だけ差し替わる。
+   カード内の class 名を変えると書き出しスクリプトの出力と食い違うので注意 */
+
+/* .doc p より詳細度を上げないと本文ルールに負ける */
+.doc .jobs-lede {
+  font-size: var(--text-base);
+  color: var(--ink);
+  max-width: var(--measure);
+  margin-bottom: var(--sp-5);
+}
+
+.jobs-empty {
+  border: 1.5px dashed var(--line);
+  border-radius: var(--wobble);
+  background-color: var(--card);
+  padding: var(--sp-5);
+  margin: var(--sp-4) 0 var(--sp-6);
+}
+.jobs-empty p { margin-bottom: var(--sp-2); }
+.jobs-empty p:last-child { margin-bottom: 0; }
+
+.job-list {
+  list-style: none;
+  padding: 0;
+  margin: var(--sp-4) 0 var(--sp-5);
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.job-card {
+  border: 1.5px solid var(--line);
+  border-radius: var(--wobble-2);
+  background-color: var(--card);
+  padding: var(--sp-4) var(--sp-5);
+}
+.job-card h3 {
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  font-weight: 700;
+  line-height: var(--lh-heading);
+  margin-bottom: var(--sp-1);
+}
+/* 44px のタップ領域は上の共通ルールで確保している */
+.job-card h3 a { text-decoration: none; }
+.job-card h3 a:hover { text-decoration: underline; }
+.job-card .job-company {
+  font-family: var(--font-hand);
+  font-size: var(--text-sm);
+  color: var(--ink);
+  margin-bottom: var(--sp-2);
+}
+.job-card .job-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-2);
+}
+.job-card .job-meta span {
+  font-size: var(--text-xs);
+  color: var(--ink-soft);
+  border: 1.5px solid var(--line-faint);
+  border-radius: var(--wobble);
+  padding: 2px var(--sp-3);
+}
+.job-card .job-excerpt {
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+  margin-bottom: 0;
+}
+
+.jobs-source {
+  font-size: var(--text-xs);
+  color: var(--ink-soft);
+  margin-top: var(--sp-4);
+}
+
+.jobs-contact {
+  font-size: var(--text-md);
+  margin: var(--sp-2) 0 var(--sp-4);
 }
 
 /* ---------- 動きを減らす設定: 空間的な動きだけ止め、色の変化は残す ---------- */
