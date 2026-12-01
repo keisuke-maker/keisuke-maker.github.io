@@ -401,6 +401,7 @@ h2 {
   line-height: var(--lh-heading);
   letter-spacing: -0.02em;
   text-wrap: balance;
+  word-break: auto-phrase; /* 日本語を文節の切れ目で折る（対応しない閲覧ソフトでは今までどおり） */
   margin-bottom: var(--sp-6);
 }
 
@@ -610,7 +611,7 @@ h3 {
 .profile-links { margin-top: var(--sp-4); }
 /* 指で押せる大きさ（44px）を、文章中のリンクでも確保する */
 .profile-links a,
-.contact-mail a,
+.contact-alt a,
 .jobs-contact a,
 .job-card h3 a,
 .site-footer a {
@@ -618,6 +619,84 @@ h3 {
   align-items: center;
   min-height: 44px;
   padding-block: var(--sp-2);
+}
+
+/* ---------- 相談できる6分野（LINE公式の6枠メニューと同じ並び） ---------- */
+
+.menu-lede {
+  max-width: var(--measure);
+  color: var(--ink-soft);
+  margin: calc(var(--sp-6) * -1 + var(--sp-2)) 0 var(--sp-6);
+}
+.menu-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+  gap: var(--sp-4);
+}
+.menu-card {
+  background-color: var(--card);
+  border: 2px solid var(--line);
+  border-radius: var(--wobble);
+  padding: var(--sp-5) var(--sp-5) var(--sp-4);
+}
+.menu-card:nth-child(2n) { border-radius: var(--wobble-2); }
+.menu-card h3 {
+  font-size: var(--text-md);
+  word-break: auto-phrase;
+  text-wrap: balance;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-2);
+}
+.menu-num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding-bottom: 0.06em;
+  border: 2px solid var(--daidai-ink);
+  border-radius: var(--wobble-blob);
+  color: var(--daidai-ink);
+  background-color: var(--card);
+  font-size: var(--text-base);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.menu-card p { color: var(--ink-soft); font-size: var(--text-sm); }
+.menu-card .example {
+  margin-top: var(--sp-3);
+  color: var(--ink);
+  background-color: var(--paper);
+  border-left: 3px solid var(--daidai-ink);
+  padding: var(--sp-2) var(--sp-3);
+}
+
+/* 補助の案内（提携先の無料診断）: 主役のLINEボタンより目立たせない */
+.self-check {
+  margin-top: var(--sp-6);
+  max-width: 44em;
+  border: 1.5px dashed var(--line);
+  border-radius: var(--wobble-2);
+  padding: var(--sp-5);
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+.self-check-title {
+  font-family: var(--font-hand);
+  font-weight: 600;
+  font-size: var(--text-base);
+  color: var(--ink);
+  margin-bottom: var(--sp-2);
+}
+.self-check-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: var(--sp-2);
+  font-weight: 700;
 }
 
 /* ---------- 問い合わせ ---------- */
@@ -635,16 +714,35 @@ h3 {
   margin: 0 auto var(--sp-6);
 }
 .contact .cta-sub,
-.contact .contact-mail {
+.contact .contact-alt {
   text-align: left;
   max-width: 34em;
   margin-inline: auto;
 }
-.contact-mail {
+.contact-alt {
   margin-top: var(--sp-5);
   font-size: var(--text-sm);
   color: var(--ink-soft);
+  list-style: none;
 }
+.contact-alt li + li { margin-top: var(--sp-1); }
+/* 公開前に消す「準備中」の印（README の公開前チェックで TODO を0件にする時に一緒に消す） */
+.tbd { color: var(--daidai-ink); font-weight: 700; margin-left: var(--sp-1); }
+
+/* ---------- 提携サービスのご案内（ページ下部・追加費用なし） ---------- */
+
+.partners {
+  padding: var(--sp-6) 0 var(--sp-7);
+  background-color: var(--paper-deep);
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+.partners-title {
+  font-size: var(--text-md);
+  margin-bottom: var(--sp-3);
+}
+.partners-list { padding-left: 1.4em; max-width: 44em; }
+.partners-list li + li { margin-top: var(--sp-1); }
 
 /* ---------- フッター ---------- */
 
@@ -815,6 +913,12 @@ h3 {
   to { opacity: 1; transform: rotate(var(--tilt, 0deg)); }
 }
 
+/* 6分野: 札を順に並べる */
+.js .menu-grid:not(.in) .menu-card { opacity: 0; }
+.js .menu-grid.in .menu-card {
+  animation: rv-settle var(--dur-long) var(--ease-out) calc(var(--i, 0) * 60ms) both;
+}
+
 /* 支援内容: 左右交互に寄る。挿絵は少し遅れて据わる */
 .js .service:nth-child(odd) { --rv-t: translateX(-14px); }
 .js .service:nth-child(even) { --rv-t: translateX(14px); }
@@ -858,9 +962,9 @@ h3 {
 .js .contact .lede { transition: opacity var(--dur-long) var(--ease-out) 90ms, transform var(--dur-long) var(--ease-out) 90ms; }
 .js .contact .cta-btn { transition: opacity var(--dur-long) var(--ease-out) 200ms, transform var(--dur-long) var(--ease-out) 200ms; }
 .js .contact .cta-sub { transition: opacity var(--dur-short) var(--ease-out) 320ms; }
-.js .contact .contact-mail { transition: opacity var(--dur-short) var(--ease-out) 380ms; }
+.js .contact .contact-alt { transition: opacity var(--dur-short) var(--ease-out) 380ms; }
 .js .contact:not(.in) :is(h2, .lede, .cta-btn) { opacity: 0; transform: translateY(12px); }
-.js .contact:not(.in) :is(.cta-sub, .contact-mail) { opacity: 0; }
+.js .contact:not(.in) :is(.cta-sub, .contact-alt) { opacity: 0; }
 
 /* ---------- 支え木: 読み込み時に描かれる（スクロール非対応時の基本形） ---------- */
 
@@ -1110,14 +1214,15 @@ h3 {
   .js .steps .step,
   .js .steps .step-num,
   .js .service .illust,
-  .js .contact :is(h2, .lede, .cta-btn, .cta-sub, .contact-mail) {
+  .js .contact :is(h2, .lede, .cta-btn, .cta-sub, .contact-alt) {
     transition-duration: 1ms !important;
   }
   .js [data-rv]:not(.in),
   .js .voice-grid:not(.in) .voice,
+  .js .menu-grid:not(.in) .menu-card,
   .js .service:not(.in) .illust,
   .js .steps:not(.in) :is(.step, .step-num),
-  .js .contact:not(.in) :is(h2, .lede, .cta-btn, .cta-sub, .contact-mail) {
+  .js .contact:not(.in) :is(h2, .lede, .cta-btn, .cta-sub, .contact-alt) {
     opacity: 1;
     transform: none;
   }

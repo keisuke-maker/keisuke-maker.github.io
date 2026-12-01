@@ -30,6 +30,7 @@
   };
   setIndex(".badge-row");
   setIndex(".voice-grid");
+  setIndex(".menu-grid");
   setIndex(".steps");
 
   /* --- 見出しを1文字ずつに分ける（筆で置くように立ち上げる）---
@@ -96,6 +97,7 @@
   document.addEventListener("animationend", function (e) {
     var t = e.target;
     if (t.classList && (t.classList.contains("voice") ||
+                        t.classList.contains("menu-card") ||
                         t.classList.contains("cta-btn") ||
                         t.classList.contains("badge") ||
                         t.classList.contains("ch"))) {

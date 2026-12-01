@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Au/xtLaSu2oNEM7mC33ANR78HIAamX+qaJwmTLnPTcY='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; frame-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>ささえぎ｜中小企業の現場サポート（岡部けいすけ）</title>
-<meta name="description" content="採用・セキュリティ・業務のIT化。中小企業の現場の「これ、誰に聞けば？」を一緒に整理する相談窓口です。相談は無料、オンラインで全国に対応します。">
+<title>ささえぎ｜業務のIT化・AI活用とセキュリティの無料相談窓口（岡部けいすけ）</title>
+<meta name="description" content="業務のIT化・AI活用・セキュリティを、何から始めるか無料で整理する相談窓口です。LINEでひとこと送るだけで始められます。必要なときは、合う専門の提携先へおつなぎします。オンラインで全国に対応します。">
 <link rel="canonical" href="https://sasaegi.jp/">
 <meta name="theme-color" content="#faf5ec" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1e1a15" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ささえぎ">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:title" content="ささえぎ｜中小企業の現場サポート（岡部けいすけ）">
-<meta property="og:description" content="採用・セキュリティ・業務のIT化。現場の「これ、誰に聞けば？」を一緒に整理する相談窓口。相談は無料です。">
+<meta property="og:title" content="ささえぎ｜業務のIT化・AI活用とセキュリティの無料相談窓口">
+<meta property="og:description" content="IT化・AI・セキュリティ。何から始めるかを無料で整理する相談窓口です。LINEでひとことから。">
 <meta property="og:url" content="https://sasaegi.jp/">
 <meta property="og:image" content="https://sasaegi.jp/assets/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="assets/fonts-rest.css" media="print" data-lazy-css>
 <script>var h=document.documentElement;h.classList.add("js");window.__sasaegiWatchdog=setTimeout(function(){h.classList.remove("js")},1600)</script>
 <script src="assets/anim.js" defer></script>
+<script src="assets/line-route.js" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -37,8 +38,8 @@
       "@type": "ProfessionalService",
       "@id": "https://sasaegi.jp/#business",
       "name": "ささえぎ",
-      "alternateName": "ささえぎ｜中小企業の現場サポート",
-      "description": "採用・セキュリティ・業務のIT化。中小企業の現場の「これ、誰に聞けば？」を一緒に整理する相談窓口。",
+      "alternateName": "ささえぎ｜業務のIT化・AI活用とセキュリティの無料相談窓口",
+      "description": "業務のIT化・AI活用・セキュリティを、何から始めるか無料で整理する相談窓口。必要なときは、合う専門の提携先へおつなぎします。",
       "url": "https://sasaegi.jp/",
       "email": "okabe@sasaegi.jp",
       "image": "https://sasaegi.jp/assets/og.jpg",
@@ -48,11 +49,14 @@
       "founder": { "@id": "https://sasaegi.jp/#person" },
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
-        "name": "支援内容",
+        "name": "相談できる分野",
         "itemListElement": [
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "採用・人手のこと", "description": "求人の文面や見せ方の見直し、応募につながる受け皿づくり、入社後の定着まわりの整理。" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "セキュリティと、もしもの備え", "description": "セキュリティチェックシートへの対応、対策の優先順位づけ、BCPの最初の一歩。" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "日々の仕事のIT化", "description": "手作業の棚卸しと、いまある道具でできる自動化。AIをどこに使えるかの見立て。" } }
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "業務のIT化・AI活用", "description": "時間がかかっている仕事をうかがい、AIや今お使いのソフトで楽にできる作業を1つ選ぶところから始めます。" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "パソコンの守り・調査票対策", "description": "取引先から届くセキュリティの調査票への答え方と、いまの対策で足りないところを整理します。" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "HP制作とWeb集客", "description": "ホームページ・紹介ページ・ネットショップなどの制作から、公開後の集客まで相談できる提携先をご案内します。" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "国の支援制度・採用", "description": "人の採用や設備の導入に使える助成金・補助金・融資があるかを、提携先が無料で確認します。採用の進め方の相談も受け付けています。" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "固定費削減・手残り改善", "description": "電気・通信・複合機など毎月の固定費の見直しや、税のルールに沿った手残りの改善について、合う提携先をご案内します。" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "無料の状況整理チェック・その他", "description": "どの分野か決まっていなくても、3つの質問で何から始めるかを一緒に整理します。" } }
         ]
       }
     },
@@ -60,7 +64,7 @@
       "@type": "Person",
       "@id": "https://sasaegi.jp/#person",
       "name": "岡部けいすけ",
-      "jobTitle": "中小企業の現場サポート",
+      "jobTitle": "業務のIT化・AI活用とセキュリティの無料相談窓口",
       "email": "okabe@sasaegi.jp",
       "url": "https://sasaegi.jp/",
       "sameAs": ["https://www.linkedin.com/in/%E5%9C%AD%E4%BD%91-%E5%B2%A1%E9%83%A8-4379193b9/"]
@@ -69,21 +73,9 @@
       "@type": "WebSite",
       "@id": "https://sasaegi.jp/#website",
       "url": "https://sasaegi.jp/",
-      "name": "ささえぎ｜中小企業の現場サポート",
+      "name": "ささえぎ｜業務のIT化・AI活用とセキュリティの無料相談窓口",
       "inLanguage": "ja",
       "publisher": { "@id": "https://sasaegi.jp/#business" }
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://sasaegi.jp/#faq",
-      "mainEntity": [
-        { "@type": "Question", "name": "求人を出しているのに、応募がぜんぜん来ない", "acceptedAnswer": { "@type": "Answer", "text": "求人の文面や見せ方を見直し、応募が来ない原因を切り分けます。応募につながる受け皿づくりまで一緒に整理します。" } },
-        { "@type": "Question", "name": "せっかく採用しても、すぐに辞めてしまう", "acceptedAnswer": { "@type": "Answer", "text": "入社後の定着まわりを整理します。現場で何が起きているかを聞き取り、次の一歩を一緒に決めます。" } },
-        { "@type": "Question", "name": "取引先からセキュリティチェックシートが届いた。書き方が分からない", "acceptedAnswer": { "@type": "Answer", "text": "調査票の回答づくりをお手伝いします。いまの対策を棚卸しし、答えられる形に整えます。" } },
-        { "@type": "Question", "name": "ウイルス対策ソフトは入れているけれど、これで足りているのか不安", "acceptedAnswer": { "@type": "Answer", "text": "いまの対策を棚卸しし、優先順位をつけます。足りない部分と、後回しでよい部分を分けて示します。" } },
-        { "@type": "Question", "name": "毎月のExcel作業に半日かかっている。手が回らない", "acceptedAnswer": { "@type": "Answer", "text": "手作業を棚卸しし、いまある道具でできる自動化を探します。Excel作業の自動化から着手できます。" } },
-        { "@type": "Question", "name": "AIが話題だけれど、うちの仕事のどこで使えるのか見当がつかない", "acceptedAnswer": { "@type": "Answer", "text": "業務のどこにAIを使えるかを見立てます。使いどころを絞ってから、小さく試す進め方をご提案します。" } }
-      ]
     }
   ]
 }
@@ -97,9 +89,9 @@
   <div class="wrap">
     <a class="brand" href="./">
       <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path class="logo-path" pathLength="1" d="M13 2.5c5.2-.6 10 4 10 9.8 0 6-4.6 10.6-10.2 10.4C7.3 22.5 3 18.2 3.2 12.6 3.4 7.4 7.6 3.1 13 2.5" fill="none" stroke="#d96f32" stroke-width="2.4" stroke-linecap="round"/></svg>
-      ささえぎ｜中小企業の現場サポート
+      ささえぎ｜IT化・AI・セキュリティの相談窓口
     </a>
-    <a class="header-cta" href="#contact">相談する（無料）</a>
+    <a class="header-cta" href="https://lin.ee/ScH3lKK" data-line target="_blank" rel="noopener noreferrer">LINEで相談</a>
   </div>
   <span class="scroll-crayon" aria-hidden="true"></span>
 </header>
@@ -131,33 +123,32 @@
         <path class="skt skt-tie skt-t1" pathLength="1" d="M88 118 C95 114 101 118 108 114"/>
         <path class="skt skt-tie skt-t2" pathLength="1" d="M88 128 C95 132 101 126 108 130"/>
       </svg>
-      <h1>その困りごと、<br><span class="marker">誰に相談</span>していますか。</h1>
-      <p class="lede">求人を出しても応募が来ない。取引先からセキュリティの調査票が届いた。毎月の手作業が減らない。中小企業の現場では、「これ、誰に聞けばいいんだろう」という困りごとが次々に出てきます。<strong>ここは、その最初の相談相手になる場所です。</strong></p>
-      <p class="hero-note">相談は無料です。話をうかがって、次の一歩を一緒に決めます。</p>
+      <h1>IT化・AI・セキュリティ。<br><span class="marker">何から始めるか</span>、<br>無料で整理します。</h1>
+      <p class="lede">AIを使えと言われるけれど、どの仕事から使えばいいか分からない。取引先からセキュリティの調査票が届いた。中小企業の現場では、こうした「誰に聞けばいいか分からない」ことが次々に出てきます。<strong>ささえぎは、お話をうかがって順番を整理し、必要なときだけ、状況に合う専門の提携先へおつなぎする無料の相談窓口です。</strong></p>
       <div class="badge-row">
         <span class="badge">オンライン対応（全国）</span>
-        <span class="badge">LINEで気軽に</span>
+        <span class="badge">LINEでひとことから</span>
         <span class="badge">相談は無料</span>
       </div>
-      <a class="cta-btn" href="#contact">まずは相談する（無料）</a>
-      <span class="cta-sub">入力は3分ほど。書ける範囲で大丈夫です。</span>
+      <a class="cta-btn" href="https://lin.ee/ScH3lKK" data-line target="_blank" rel="noopener noreferrer">LINEで無料相談する</a>
+      <span class="cta-sub">友だち追加のあと、画面の下のメニューから分野を選ぶか、ひとこと送ってください。</span>
     </div>
   </section>
 
-  <!-- 困りごと -->
+  <!-- 困りごと（並びは下の6つの分野と同じ） -->
   <section class="voices-sec">
     <div class="wrap">
       <p class="sec-label" data-rv>こんなとき</p>
       <h2 data-rv>現場でよくある「誰に聞けば？」</h2>
       <div class="voice-grid" data-rv-group>
-        <p class="voice">求人を出しているのに、応募がぜんぜん来ない</p>
-        <p class="voice">せっかく採用しても、すぐに辞めてしまう</p>
-        <p class="voice">取引先からセキュリティチェックシートが届いた。書き方が分からない</p>
-        <p class="voice">ウイルス対策ソフトは入れているけれど、これで足りているのか不安</p>
-        <p class="voice">毎月のExcel作業に半日かかっている。手が回らない</p>
-        <p class="voice">AIが話題だけれど、うちの仕事のどこで使えるのか見当がつかない</p>
+        <p class="voice">AIを使えと言われるけれど、どの仕事から手をつければいいか分からない</p>
+        <p class="voice">取引先からセキュリティの調査票が届いた。何をどう答えればいいか分からない</p>
+        <p class="voice">ホームページはあるのに、そこからの問い合わせがほとんど来ない</p>
+        <p class="voice">人を採りたい。使える国の支援制度があるのか知りたい</p>
+        <p class="voice">売上はあるのに、毎月の固定費がかさんで手元にお金が残らない</p>
+        <p class="voice">何に困っているのか、自分でもまだうまく言葉にできない</p>
       </div>
-      <p class="voice-close" data-rv>どれも「専門業者に頼むほどではない気がする。でも社内に詳しい人がいない」となりがちな困りごとです。そのまま置いておくと、現場の負担として積み上がっていきます。</p>
+      <p class="voice-close" data-rv>どれも「誰に聞けばいいか分からない」「社内に詳しい人がいない」まま、後回しになりがちな困りごとです。そのまま置いておくと、手間や出費として積み上がっていきます。</p>
     </div>
   </section>
 
@@ -165,51 +156,49 @@
     <svg viewBox="0 0 600 24" preserveAspectRatio="none"><path pathLength="1" d="M0 14 C60 6 110 20 170 13 C240 5 300 18 360 12 C420 6 480 17 540 11 C575 8 590 12 600 10"/></svg>
   </div>
 
-  <!-- 支援内容 -->
-  <section class="services">
+  <!-- 相談できる分野（LINE公式の画面下のメニュー6枠と同じ並び・同じ名前） -->
+  <section class="services" id="menu">
     <div class="wrap">
-      <p class="sec-label" data-rv>できること</p>
-      <h2 data-rv>3つの領域で、整理から実務まで</h2>
-      <div class="service-list">
-
-        <div class="service" data-rv>
-          <!-- GPT Image差し替え予定: 採用の挿絵 -->
-          <div class="illust illust-1" aria-hidden="true">
-            <img src="assets/svc-saiyo.webp" alt="" width="400" height="400" loading="lazy" decoding="async">
-          </div>
-          <div>
-            <h3><span class="num">01</span>採用・人手のこと</h3>
-            <p>求人の文面や見せ方の見直し、応募につながる受け皿づくり、入社後の定着まわりの整理。</p>
-            <p class="example">例：求人票の書き直し、応募が来ない原因の切り分け</p>
-          </div>
-        </div>
-
-        <div class="service" data-rv>
-          <!-- GPT Image差し替え予定: セキュリティの挿絵 -->
-          <div class="illust illust-2" aria-hidden="true">
-            <img src="assets/svc-security.webp" alt="" width="400" height="400" loading="lazy" decoding="async">
-          </div>
-          <div>
-            <h3><span class="num">02</span>セキュリティと、もしもの備え</h3>
-            <p>セキュリティチェックシートへの対応、対策の優先順位づけ、BCP（事業継続計画。災害やトラブルの時に事業を止めない段取り）の最初の一歩。</p>
-            <p class="example">例：調査票の回答づくり、いまの対策の棚卸し</p>
-          </div>
-        </div>
-
-        <div class="service" data-rv>
-          <!-- GPT Image差し替え予定: IT化の挿絵 -->
-          <div class="illust illust-3" aria-hidden="true">
-            <img src="assets/svc-it.webp" alt="" width="400" height="400" loading="lazy" decoding="async">
-          </div>
-          <div>
-            <h3><span class="num">03</span>日々の仕事のIT化</h3>
-            <p>手作業の棚卸しと、いまある道具でできる自動化。AIをどこに使えるかの見立て。</p>
-            <p class="example">例：Excel作業の自動化、AIツールの使いどころ探し</p>
-          </div>
-        </div>
-
+      <p class="sec-label" data-rv>相談できること</p>
+      <h2 data-rv>6つの分野で、何から始めるかを整理します</h2>
+      <p class="menu-lede" data-rv>LINEの画面の下にあるメニューと同じ6つの分野です。気になる分野を押すと、詳しいご案内が届きます。</p>
+      <ol class="menu-grid" data-rv-group>
+        <li class="menu-card">
+          <h3><span class="menu-num" aria-hidden="true">1</span>業務のIT化・AI活用</h3>
+          <p>入力・集計・資料づくりなど、時間がかかっている仕事をうかがって、AIや今お使いのソフトで楽にできる作業を1つ選びます。</p>
+          <p class="example">例：毎月のExcel集計、見積書・日報づくり、AIの使いどころ探し</p>
+        </li>
+        <li class="menu-card">
+          <h3><span class="menu-num" aria-hidden="true">2</span>パソコンの守り・調査票対策</h3>
+          <p>取引先から届くセキュリティの調査票への答え方と、いまの対策で足りないところを整理します。</p>
+          <p class="example">例：調査票（チェックシート）の答え方の整理、ウイルス対策の今の状態の確認</p>
+        </li>
+        <li class="menu-card">
+          <h3><span class="menu-num" aria-hidden="true">3</span>HP制作とWeb集客</h3>
+          <p>ホームページや商品・サービスの紹介ページの制作・作り直しから、公開後に問い合わせを増やす工夫まで、まとめて相談できる提携先をご案内します。</p>
+          <p class="example">例：ホームページ・紹介ページ・ネットショップの制作、Googleマップでの見え方の見直し</p>
+        </li>
+        <li class="menu-card">
+          <h3><span class="menu-num" aria-hidden="true">4</span>国の支援制度・採用</h3>
+          <p>人の採用や設備の導入に使える助成金・補助金・融資があるかを、提携先が無料で確認します。採用の進め方のご相談も受け付けています。</p>
+          <p class="example">例：使える制度があるかの確認、求人の見せ方の見直し</p>
+        </li>
+        <li class="menu-card">
+          <h3><span class="menu-num" aria-hidden="true">5</span>固定費削減・手残り改善</h3>
+          <p>電気・通信・複合機など毎月の固定費の見直しや、税のルールに沿った手残りの改善について、合う提携先をご案内します。</p>
+          <p class="example">例：削減できる固定費があるかの確認、利益が出ている会社の税金と手残り</p>
+        </li>
+        <li class="menu-card">
+          <h3><span class="menu-num" aria-hidden="true">6</span>無料の状況整理チェック・その他</h3>
+          <p>どの分野か決まっていなくても大丈夫です。3つの質問に答えていただき、何から始めるかを一緒に整理します。</p>
+          <p class="example">例：困りごとの棚卸し、メニューにないご相談</p>
+        </li>
+      </ol>
+      <div class="self-check" data-rv>
+        <p class="self-check-title">お金のことを、先にご自分で確かめたい方へ</p>
+        <p>助成金・補助金・融資が使えそうか、固定費や節税に見直せる所があるかを確かめられる無料の診断があります。提携先の合同会社スターズの診断です。結果はご入力のメールアドレスに届き、このリンクから診断すると担当の岡部にも届きます。</p>
+        <a class="self-check-link" href="https://stars-money-check.vercel.app/diagnosis?rep=okabe" target="_blank" rel="noopener noreferrer">お金の無料診断を開く（合同会社スターズ）</a>
       </div>
-      <p class="voice-close" data-rv>専門の業者に頼む段階になったら、選び方と頼み方まで一緒に考えます。</p>
     </div>
   </section>
 
@@ -227,21 +216,21 @@
           <div class="step-num" aria-hidden="true">1</div>
           <div>
             <h3>LINEで送る</h3>
-            <p>友だち追加して、相談したいことを送ってください。ひとことで大丈夫です。</p>
+            <p>友だち追加して、メニューから分野を選ぶか、相談したいことをひとこと送ってください。</p>
           </div>
         </div>
         <div class="step">
           <div class="step-num" aria-hidden="true">2</div>
           <div>
-            <h3>LINEで返信します</h3>
-            <p>論点の整理と、次の一歩の案をお送りします。</p>
+            <h3>何から始めるかを整理する</h3>
+            <p>状況をうかがって、次の一歩の案をLINEでお送りします。話したほうが早いときは、オンラインで30分ほどお話しします。</p>
           </div>
         </div>
         <div class="step">
           <div class="step-num" aria-hidden="true">3</div>
           <div>
-            <h3>必要なら、オンラインで30分</h3>
-            <p>話したほうが早い内容のときだけ、画面越しにご一緒します。</p>
+            <h3>必要なときだけ提携先へつなぐ</h3>
+            <p>専門の会社に頼む段階になったら、提携先の名前と内容をお伝えし、了承をいただいてからおつなぎします。</p>
           </div>
         </div>
       </div>
@@ -258,8 +247,8 @@
       <p class="sec-label" data-rv>費用のこと</p>
       <h2 data-rv>相談は<span class="wavy">無料</span>です</h2>
       <div class="fee-box" data-rv>
-        <p>相談と、メールでのやり取りに費用はかかりません。</p>
-        <p>その先の支援（実務のお手伝い）が必要になった場合は、内容と範囲をうかがったうえで、<strong>費用と進め方を先にご提案します</strong>。納得いただいてから始めます。</p>
+        <p>LINE・メールでのご相談、オンラインの面談、提携先へのおつなぎに費用はかかりません。</p>
+        <p>提携先のサービスを使う場合の費用は、<strong>提携先から先に示されます</strong>。納得してから決められます。ささえぎを通したことで、費用が上乗せされることはありません。</p>
       </div>
     </div>
   </section>
@@ -274,14 +263,13 @@
       <p class="sec-label" data-rv>相談相手</p>
       <h2 data-rv>こんな人がお受けします</h2>
       <div class="profile-card" data-rv>
-        <!-- GPT Image差し替え予定: プロフィール横の挿絵（人物以外・仕事道具など） -->
         <div class="illust illust-1 illust-profile" aria-hidden="true">
           <img src="assets/profile.webp" alt="" width="400" height="400" loading="lazy" decoding="async">
         </div>
         <div>
-          <p class="profile-role">ささえぎ｜中小企業の現場サポート（個人事業主）</p>
+          <p class="profile-role">ささえぎ｜業務のIT化・AI活用とセキュリティの無料相談窓口（個人事業主）</p>
           <p class="profile-name">岡部けいすけ<span class="kana">おかべ・けいすけ</span></p>
-          <p>中小企業の現場で、採用・セキュリティ・業務のIT化の相談と実務に携わっています。</p>
+          <p>中小企業の「これ、誰に聞けばいいんだろう」をうかがう相談窓口を開いています。業務のIT化・AI活用・セキュリティを中心にお話を整理し、必要なときは、状況に合う専門の提携先へおつなぎします。</p>
           <p>福島県の出身です。高校生のときに東日本大震災を経験し、そのあとのコロナ禍でも、続けたくても事業をたたまざるを得ない現場をいくつも見てきました。</p>
           <p>飲食の現場で6年働いたのち、いまは外部の立場で、中小企業の困りごとの整理と、次の一手さがしをお手伝いしています。苦しむ会社を少しでも減らせたら、というのが根っこにある気持ちです。</p>
           <p>むずかしい言葉を並べるより、「で、まず何をすればいいか」を一緒に決めるのが仕事だと思っています。</p>
@@ -300,11 +288,28 @@
   <section class="contact" id="contact" data-rv-group>
     <div class="wrap">
       <p class="sec-label" data-rv>ご相談</p>
-      <h2>まずは、いまの状況を聞かせてください</h2>
+      <h2>まずは、LINEでひとこと送ってください</h2>
       <p class="lede">「これは相談していい内容だろうか」と迷うようなことほど、歓迎です。整理するところから一緒にやります。</p>
-      <a class="cta-btn" href="https://lin.ee/ScH3lKK" target="_blank" rel="noopener noreferrer">LINEで相談する（無料）</a>
-      <span class="cta-sub">友だち追加ですぐに送れます。返信はLINEでお送りします。</span>
-      <p class="contact-mail">LINEを使っていない場合は、メールでもどうぞ：<br><a href="mailto:okabe@sasaegi.jp">okabe@sasaegi.jp</a></p>
+      <a class="cta-btn" href="https://lin.ee/ScH3lKK" data-line target="_blank" rel="noopener noreferrer">LINEで無料相談する</a>
+      <span class="cta-sub">友だち追加のあと、そのままメッセージを送れます。</span>
+      <ul class="contact-alt">
+        <li>LINEを使っていない場合は、メールでもどうぞ：<a href="mailto:okabe@sasaegi.jp">okabe@sasaegi.jp</a></li>
+        <!-- TODO-BOOKING-URL: 日程調整のページを作ったら href を差し替え、下の「（準備中）」を消す -->
+        <li>話しながら整理したい方は：<a href="#contact" data-todo="booking">オンライン面談（30分）の日程を選ぶ</a><span class="tbd">（準備中）</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 提携サービスのご案内 -->
+  <section class="partners" id="partners">
+    <div class="wrap">
+      <h2 class="partners-title">提携サービスのご案内（追加費用なし）</h2>
+      <ul class="partners-list">
+        <li>ささえぎは、ご相談の内容に合わせて、提携する専門の会社・団体のサービスをご案内することがあります。</li>
+        <li>ご案内の前に、提携先の名前とサービスの内容をお伝えし、了承をいただいてからおつなぎします。</li>
+        <li>ささえぎを通したことで、ご相談者さまに追加の費用がかかることはありません。ささえぎは、提携先から紹介料を受け取ることがあります。</li>
+        <li>提携先のサービスの契約・費用・内容は、提携先から直接ご説明があります。</li>
+      </ul>
     </div>
   </section>
 
@@ -312,7 +317,8 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <span>© 2026 ささえぎ（岡部けいすけ）｜中小企業の現場サポート</span>
+    <span>© 2026 ささえぎ（岡部けいすけ）｜業務のIT化・AI活用とセキュリティの無料相談窓口</span>
+    <a href="#partners">提携サービスのご案内</a>
     <a href="jobs.html">求人情報</a>
     <a href="privacy.html">プライバシーポリシー</a>
   </div>
