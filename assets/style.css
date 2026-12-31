@@ -661,6 +661,11 @@ h3 {
   align-items: center;
   justify-content: space-between;
 }
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-5);
+}
 .site-footer a { color: var(--ink-soft); }
 
 /* ---------- 下層ページ ---------- */
